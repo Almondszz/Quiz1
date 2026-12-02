@@ -1,0 +1,63 @@
+@import 'bootswatch/dist/morph/bootstrap.min.css';
+
+:root {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  color: #333a35;
+  background: #f2f3ef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  --ink: #303832;
+  --muted: #626b63;
+  --paper: #f2f3ef;
+  --surface: #f7f8f5;
+  --sage: #788a7b;
+  --sage-dark: #4b6252;
+  --line: #e2e5df;
+  --serif: 'Iowan Old Style', 'Baskerville Old Face', 'Times New Roman', serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #718a75;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #cbd6c9;
+  color: #29372d;
+}
