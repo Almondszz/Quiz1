@@ -19,7 +19,7 @@ function RoomCard({ room, onBook }) {
         <ul aria-label={`${room.name} features`} className="feature-list">
           {room.features.slice(0, 3).map((feature) => <li key={feature}>{feature}</li>)}
         </ul>
-        <button className="room-card-link" onClick={() => onBook(room.name)} type="button">
+        <button className="room-card-link" onClick={() => onBook(room.name, room.maxGuests)} type="button">
           Explore this room <Icon name="arrow" />
         </button>
       </div>
