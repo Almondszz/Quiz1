@@ -1,5 +1,5 @@
 import landingPicture from '../assets/landingpic.jpg'
-import HotelFeatures from '../components/HotelFeatures'
+import HotelAmenities from '../components/HotelAmenities'
 import Icon from '../components/Icon'
 import RoomCard from '../components/RoomCard'
 import SectionHeading from '../components/SectionHeading'
@@ -14,8 +14,8 @@ function HomePage({ onBook }) {
           <div className="hero-panel">
             <div className="hero-content">
               <span className="hero-kicker"><span /> LUXURY KIOSK HOTEL</span>
-              <h1>A little room<br /><em>to slow down.</em></h1>
-              <p>Thoughtful rooms and flexible stays, with time to rest between wherever you’re headed next.</p>
+              <h1>A little room<br /><em>to unwind.</em></h1>
+              <p>Comfortable rooms and flexible stays, with time to rest between wherever you’re headed next.</p>
               <a className="btn btn-primary hero-cta" href="#/rooms">
                 Find your stay <Icon name="arrow" />
               </a>
@@ -33,7 +33,7 @@ function HomePage({ onBook }) {
       <section className="rooms-preview section-space" id="rooms">
         <div className="container">
           <SectionHeading
-            copy="No two stays are quite the same. Find the room that fits yours."
+            copy="Find the perfect room for your stay."
             eyebrow="A PLACE FOR EVERY PACE"
             link="#/rooms"
             linkLabel="See all rooms"
@@ -48,23 +48,23 @@ function HomePage({ onBook }) {
 
       <StayRates />
 
-      <section className="thoughtful-section section-space">
+      <section className="amenities-section section-space">
         <div className="container">
           <SectionHeading
-            copy="Luxury isn’t about having more. It’s about getting the details right."
-            eyebrow="THE iOTEL DIFFERENCE"
-            title="A little less fuss. A lot more feeling."
+            copy="Helpful services and small comforts, all under one roof."
+            eyebrow="A LITTLE EXTRA"
+            title="iOtel Amenities"
           />
-          <HotelFeatures />
+          <HotelAmenities />
         </div>
       </section>
 
       <section className="story-teaser">
         <div className="container story-teaser-inner">
           <div className="story-copy">
-            <span className="eyebrow">A CITY HOTEL WITH A HUMAN SIDE</span>
-            <h2>We believe a good stay should feel like a deep breath.</h2>
-            <p>iOtel is a fictional independent hotel concept, imagined for travellers who want the energy of the city without carrying it back to their room.</p>
+            <span className="eyebrow">A HOTEL FOR ALL</span>
+            <h2>A good stay should feel like a deep breath.</h2>
+            <p>iOtel is at your service.</p>
             <a className="text-link" href="#/story">A little more about us <Icon name="arrow" /></a>
           </div>
           <div className="story-aside">

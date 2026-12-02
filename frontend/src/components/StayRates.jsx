@@ -7,8 +7,8 @@ function StayRates() {
       <div className="container">
         <SectionHeading
           copy="Choose the length of stay that fits your plans."
-          eyebrow="FLEXIBLE HOURS"
-          title="A stay that works around you."
+          eyebrow="HOURS ALL FOR YOU"
+          title="A stay you won't regret."
         />
         <div className="stay-rate-grid">
           {stayRates.map((rate) => (
@@ -20,7 +20,6 @@ function StayRates() {
             </article>
           ))}
         </div>
-        <p className="rate-note">Sample rates are shown in Philippine pesos and are based on the supplied iOtel rate guide.</p>
       </div>
     </section>
   )

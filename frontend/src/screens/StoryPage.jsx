@@ -2,9 +2,9 @@ function StoryPage() {
   return (
     <main className="page-main story-page">
       <section className="page-intro container">
-        <span className="eyebrow">A NOTE ON WHY WE’RE HERE</span>
-        <h1>Good hospitality<br /><em>is a feeling.</em></h1>
-        <p>iOtel is an independent hotel concept built around a simple idea: thoughtful design can make even a short stay feel like time well spent.</p>
+        <span className="eyebrow">WHY WE'RE HERE</span>
+        <h1>Good hospitality<br /><em>is our goal.</em></h1>
+        <p>iOtel is at your service to give maximum comfort and a memorable experience.</p>
       </section>
       <section className="story-principles">
         <div className="container">
@@ -21,20 +21,20 @@ function StoryPage() {
           <article className="principle-row">
             <span className="principle-number">03</span>
             <div><span className="eyebrow">OUR TEAM</span><h2>Local at heart, always.</h2></div>
-            <p>Our fictional iOtel team is a small crew of city people, good listeners and thoughtful hosts. We share favourite corners, never a rehearsed script.</p>
+            <p>Our iOtel team is a group of kind people, good listeners and thoughtful hosts, all to abide by your needs.</p>
           </article>
         </div>
       </section>
       <section className="story-quote">
         <div className="container">
           <span className="eyebrow">THE iOTEL PROMISE</span>
-          <blockquote>“Come for the city.<br />Leave feeling <em>more like yourself.</em>”</blockquote>
+          <blockquote>“Come for the place.<br />Leave feeling <em>more like yourself.</em>”</blockquote>
           <span className="quote-signature">A little thought from all of us at iOtel</span>
         </div>
       </section>
       <section className="story-footnote container">
-        <div><span className="eyebrow">A REAL-WORLD REFERENCE</span><h2>Inspired by a smarter kind of stay.</h2></div>
-        <p>This student redesign takes inspiration from YOTEL’s compact, design-led approach to city and airport hotels. iOtel, its Angeles City address, room inventory, rates and team are fictional and are not affiliated with YOTEL.</p>
+        <div><span className="eyebrow">A REAL-WORLD DIFFERENCE</span><h2>Inspired by a smarter kind of stay.</h2></div>
+        <p>At iOtel, we believe that a good stay should be a positive experience that leaves you feeling refreshed and renewed.</p>
       </section>
     </main>
   )
