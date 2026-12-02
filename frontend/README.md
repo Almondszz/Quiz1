@@ -28,7 +28,7 @@ An unrecognized hash route displays a small not-found screen. The header and hot
 - Custom React components and data-driven room cards; no React Bootstrap components or other UI component libraries.
 - Bootstrap layout and utility classes, with the Bootswatch **Morph** theme and a small set of custom styles.
 - A muted sage, warm off-white, and charcoal palette with restrained neumorphic details, responsive layouts, and mobile navigation.
-- Shared UI such as the header, footer, booking form, room cards, and rate cards lives in `src/components`. Hotel, room, and stay-rate data is centralized in `src/data/hotel.js`.
+- The app shell and hash-based routing live in `src/App.jsx`. Shared UI components are in `src/components`, screen components are in `src/screens`, and hotel, room, and stay-rate data lives in `src/data/hotel.js`.
 - The supplied rate guide is represented as PHP 600 for 6 hours, PHP 1,200 for 12 hours, and PHP 1,400 for 22 hours.
 - The logo, landing image, and three room photos are imported from `src/assets`, so the pages do not request those images from an external service. The rooms screen intentionally uses three room types.
 - The interface is a frontend demonstration. Availability, payments, reservations, and enquiry delivery are not connected to a backend.
