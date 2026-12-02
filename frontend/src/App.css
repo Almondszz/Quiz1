@@ -53,7 +53,7 @@
   gap: 37px;
 }
 
-.main-nav > a {
+.main-nav > a:not(.nav-book) {
   position: relative;
   color: #606961;
   font-size: 14px;
@@ -61,12 +61,12 @@
   transition: color 160ms ease;
 }
 
-.main-nav > a:hover,
-.main-nav > a[aria-current='page'] {
+.main-nav > a:not(.nav-book):hover,
+.main-nav > a:not(.nav-book)[aria-current='page'] {
   color: var(--sage-dark);
 }
 
-.main-nav > a[aria-current='page']::after {
+.main-nav > a:not(.nav-book)[aria-current='page']::after {
   position: absolute;
   right: 0;
   bottom: -7px;
@@ -111,6 +111,14 @@
 .nav-book {
   min-height: 42px;
   padding: 0 17px;
+}
+
+.main-nav > .nav-book,
+.main-nav > .nav-book:visited,
+.main-nav > .nav-book:hover,
+.main-nav > .nav-book:focus,
+.main-nav > .nav-book:active {
+  color: #fff;
 }
 
 .menu-toggle {
@@ -390,11 +398,6 @@
   margin-top: 21px;
   color: #848b84;
   font-size: 12px;
-}
-
-.rate-note span {
-  margin-right: 5px;
-  color: var(--sage);
 }
 
 .stay-rate-section {

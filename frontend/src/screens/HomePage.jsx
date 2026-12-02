@@ -42,7 +42,7 @@ function HomePage({ onBook }) {
           <div className="room-grid">
             {rooms.slice(0, 3).map((room) => <RoomCard key={room.name} onBook={onBook} room={room} />)}
           </div>
-          <p className="rate-note"><span>✳</span> From PHP 600 for a 6-hour stay. See all stay options below.</p>
+          <p className="rate-note">From PHP 600 for a 6-hour stay. See all stay options below.</p>
         </div>
       </section>
 
