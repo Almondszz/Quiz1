@@ -10,7 +10,9 @@ import './App.css'
 
 function App() {
   const [route, setRoute] = useState(() => window.location.hash.slice(1) || '/')
+  const [bookingOpen, setBookingOpen] = useState(false)
   const [bookingRoom, setBookingRoom] = useState(null)
+  const [bookingGuestLimit, setBookingGuestLimit] = useState(null)
 
   useEffect(() => {
     function updateRoute() {
@@ -22,8 +24,10 @@ function App() {
     return () => window.removeEventListener('hashchange', updateRoute)
   }, [])
 
-  function openBooking(roomName = null) {
+  function openBooking(roomName = null, guestLimit = null) {
     setBookingRoom(roomName)
+    setBookingGuestLimit(guestLimit)
+    setBookingOpen(true)
   }
 
   return (
@@ -34,7 +38,13 @@ function App() {
       {route === '/story' && <StoryPage />}
       {!['/', '/rooms', '/story'].includes(route) && <NotFoundPage />}
       <Footer />
-      {bookingRoom !== null && <BookingForm onClose={() => setBookingRoom(null)} selectedRoom={bookingRoom} />}
+      {bookingOpen && (
+        <BookingForm
+          guestLimit={bookingGuestLimit}
+          onClose={() => setBookingOpen(false)}
+          selectedRoom={bookingRoom}
+        />
+      )}
     </>
   )
 }

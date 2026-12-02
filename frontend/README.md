@@ -1,50 +1,19 @@
-# iOtel Angeles City
+# iOtel Hotel Website
 
-A frontend-only hotel website redesign concept for a fictional, small-footprint luxury hotel in Angeles City, Philippines. The project is inspired by the real-world YOTEL brand and reworks the guest experience around a more direct route from discovering the hotel to comparing a room and making a booking enquiry.
+A responsive, frontend-only hotel website built with React and JavaScript. The project demonstrates a hash-routed single-page application, reusable components, local image assets, and responsive styling. Booking enquiries are demonstrations only; the site has no backend or reservation service.
 
-> **Fictional concept:** iOtel, its Angeles City property, address, rates, room inventory, team, and contact details are sample content created for this project. iOtel is not affiliated with YOTEL, and the booking form does not create a real reservation.
+## Requirements
 
-## Background and redesign rationale
-
-YOTEL describes its approach as cleverly designed, technology-enabled stays in city centres and transport hubs. Its official brand story says that it began at London Gatwick in 2007, bringing the efficiency and intelligent design of first-class airline cabins to hotels. That idea of making a compact space feel considered is the starting point for this redesign.
-
-YOTEL is a global hotel brand, so its website needs to introduce multiple locations, hotel types, and experiences. For this single-property student concept, I wanted the first visit to answer a narrower set of questions more quickly: What is this hotel like? Which room fits me? How much does it cost? Where is it, and how do I contact someone? The redesign therefore brings a concise property introduction, sample room rates and features, an enquiry action, and local contact information into one coherent experience. It also gives the hotel's design philosophy its own screen instead of mixing the story into the room-selection flow.
-
-## Screens and routes
-
-Navigation uses hash-based routes, so moving between screens updates the URL and view without a full-page reload. The same shared header and footer appear on every screen.
-
-| Route | Screen |
-| --- | --- |
-| `#/` | **The hotel:** Property introduction, location, three room highlights, the three stay-duration rates, guest comforts, and a short introduction to the iOtel concept. |
-| `#/rooms` | **Rooms:** Three sample room types with sizes, guest capacity, features, a starting rate, and Essential/Signature filters. Room actions open the booking enquiry form. |
-| `#/story` | **Our thinking:** The concept's design and hospitality principles, a note about the fictional team, and context about the real-world inspiration. |
-
-An unrecognized hash route displays a small not-found screen. The header and hotel-page **Find your stay** actions navigate to `#/rooms` without reloading. Room booking actions open an accessible enquiry dialog; a successful form submission shows an on-page confirmation only. It does not contact a server or reserve a room.
-
-## Design and implementation
-
-- React with JavaScript and Vite. No TypeScript.
-- Custom React components and data-driven room cards; no React Bootstrap components or other UI component libraries.
-- Bootstrap layout and utility classes, with the Bootswatch **Morph** theme and a small set of custom styles.
-- A muted sage, warm off-white, and charcoal palette with restrained neumorphic details, responsive layouts, and mobile navigation.
-- The app shell and hash-based routing live in `src/App.jsx`. Shared UI components are in `src/components`, screen components are in `src/screens`, and hotel, room, and stay-rate data lives in `src/data/hotel.js`.
-- The supplied rate guide is represented as PHP 600 for 6 hours, PHP 1,200 for 12 hours, and PHP 1,400 for 22 hours.
-- The logo, landing image, and three room photos are imported from `src/assets`, so the pages do not request those images from an external service. The rooms screen intentionally uses three room types.
-- The interface is a frontend demonstration. Availability, payments, reservations, and enquiry delivery are not connected to a backend.
-
-## Run locally
-
-### Requirements
-
-- Node.js 22.12 or newer (or Node.js 20.19 or newer)
+- Node.js 20.19 or newer, or 22.12 or newer
 - npm
 
-### Windows PowerShell
+## Run the project
+
+### Windows (PowerShell)
 
 ```powershell
-git clone <repository-url>
-cd <repository-folder>\frontend
+git clone https://github.com/Almondszz/Quiz1.git
+cd Quiz1\frontend
 npm install
 npm run dev
 ```
@@ -52,36 +21,72 @@ npm run dev
 ### macOS or Linux
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>/frontend
+git clone https://github.com/Almondszz/Quiz1.git
+cd Quiz1/frontend
 npm install
 npm run dev
 ```
 
-Open the local address printed by Vite. To create and preview a production build:
+Open the local URL printed by Vite.
 
-```bash
-npm run build
-npm run preview
+## Available commands
+
+Run these commands from the `frontend` directory:
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local development server. |
+| `npm run lint` | Check the JavaScript and JSX source with Oxlint. |
+| `npm run build` | Create the production site in `dist`. |
+| `npm run preview` | Preview the production build locally after running `npm run build`. |
+
+## Pages
+
+The app uses hash routes. Navigation changes the screen without a full-page reload.
+
+| Route | Screen |
+| --- | --- |
+| `#/` | Hotel landing page, room highlights, stay rates, and hotel amenities. |
+| `#/rooms` | Room list and filters, room features, stay rates, and booking enquiry form. |
+| `#/story` | Hotel service principles and team information. |
+
+Unrecognized routes show a not-found screen. The shared header and footer are shown on each screen.
+
+## Main features
+
+- Responsive layout with a mobile navigation menu.
+- Three room types with local images, descriptions, rates, features, and guest capacities.
+- Room filters for all rooms, Essential rooms, and Signature rooms.
+- Booking enquiry dialog with 6-, 12-, and 22-hour stay options.
+- Guest selection limited by the capacity of the selected room.
+- Form confirmation shown in the page; no information is sent to a server.
+- Local hotel contact details, address, logo, and room imagery.
+
+## Code structure
+
+```text
+frontend/
+  index.html
+  public/
+  src/
+    assets/             Local logo and hotel images
+    components/         Shared header, footer, cards, and feature sections
+    data/hotel.js       Hotel details, room data, rates, and amenities
+    screens/            Landing, rooms, story, and not-found pages
+    App.jsx             Hash routing and shared app state
+    App.css             Layout, responsive rules, and component styles
+    bootswatch-morph.css Local Bootstrap and Bootswatch Morph CSS
+    index.css           Global styles and design tokens
+    main.jsx            React entry point and stylesheet loading
 ```
 
-To run the project's linter:
-
-```bash
-npm run lint
-```
+The project is written in JavaScript and JSX; it contains no TypeScript source. UI elements are built as project components with Bootstrap classes; React Bootstrap components and other UI component libraries are not used. The local Morph stylesheet is loaded from `src/main.jsx`, so the app does not fetch its theme from a CDN.
 
 ## Local assets
 
-- `src/assets/logo.png`: iOtel logo used in the header and footer.
-- `src/assets/landingpic.jpg`: supplied weekend-stay artwork shown beside the landing-page introduction.
-- `src/assets/room1.png`, `room2.png`, and `room3.png`: supplied room artwork used on the home and rooms screens.
-- `src/assets/roomrates.jpg`: supplied rate guide used as the source for the three displayed sample rates.
+- `src/assets/logo.png` is used in the site header and footer and as the browser tab icon.
+- `src/assets/landingpic.jpg` is used on the landing page.
+- `src/assets/room1.png`, `room2.png`, and `room3.png` are used for the three room types.
+- `src/assets/roomrates.jpg` is the guide for the displayed sample stay rates.
 
-The site images are bundled from these local files; the room imagery does not depend on an internet connection.
-
-## Research references
-
-- [YOTEL — This is YOTEL](https://www.yotel.com/en/this-is-yotel): brand story and description of its design-led, technology-enabled hotel experience.
-- [YOTEL — Official website](https://www.yotel.com/): real-world business selected as the redesign reference.
-- [Bootswatch — Morph](https://bootswatch.com/morph/): Bootstrap theme described as “A neumorphic layer.”
+The site imagery and theme stylesheet are local. Installing the npm dependencies is still required before running the development server or building the project.

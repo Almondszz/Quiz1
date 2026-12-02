@@ -1,11 +1,16 @@
 import { useEffect, useState } from 'react'
+import { stayRates } from '../data/hotel'
 import Icon from './Icon'
 
-function BookingForm({ selectedRoom, onClose }) {
+function BookingForm({ selectedRoom, guestLimit, onClose }) {
   const [submitted, setSubmitted] = useState(false)
   const [arrival, setArrival] = useState('')
   const [departure, setDeparture] = useState('')
-  const [guests, setGuests] = useState('2')
+  const maxGuests = guestLimit ?? 3
+  const [guests, setGuests] = useState(String(Math.min(2, maxGuests)))
+  const [stayRateName, setStayRateName] = useState(stayRates[0].name)
+  const selectedRate = stayRates.find((rate) => rate.name === stayRateName) ?? stayRates[0]
+  const guestOptions = Array.from({ length: maxGuests }, (_, index) => index + 1)
 
   useEffect(() => {
     function handleEscape(event) {
@@ -35,24 +40,40 @@ function BookingForm({ selectedRoom, onClose }) {
         </button>
         {submitted ? (
           <div className="booking-confirmation">
-            <span className="eyebrow">YOUR CITY STAY, CONSIDERED</span>
-            <h2 id="booking-title">A good start.</h2>
+            <span className="eyebrow">A stay you won't regret</span>
+            <h2 id="booking-title">WELCOME.</h2>
             <p>
-              Your enquiry for {selectedRoom || 'a room at iOtel'} has been noted for{' '}
+              Your enquiry for {selectedRoom || 'a room at iOtel'} is for {selectedRate.duration} ({selectedRate.price}) for{' '}
               {guests} {guests === '1' ? 'guest' : 'guests'}
-              {arrival && departure ? `, ${arrival} to ${departure}` : ''}. Our small team will be in touch soon.
+              {arrival && departure ? `, ${arrival} to ${departure}` : ''}.
             </p>
+            <p className="booking-note">This is a demo only; no reservation has been sent.</p>
             <button className="btn btn-primary" onClick={onClose} type="button">
-              Lovely, thanks
+              Thanks
             </button>
           </div>
         ) : (
           <>
-            <span className="eyebrow">A BETTER KIND OF CHECK-IN</span>
+            <span className="eyebrow">CHECK-IN</span>
             <h2 id="booking-title">Make yourself at home.</h2>
-            <p className="booking-intro">Tell us a little about your stay and we’ll take it from here.</p>
+            <p className="booking-intro">When would you like to stay?</p>
             <form className="booking-form" onSubmit={handleSubmit}>
               {selectedRoom && <p className="selected-room">Your room: <strong>{selectedRoom}</strong></p>}
+              <label>
+                Stay duration
+                <select
+                  className="form-select"
+                  onChange={(event) => setStayRateName(event.target.value)}
+                  required
+                  value={stayRateName}
+                >
+                  {stayRates.map((rate) => (
+                    <option key={rate.name} value={rate.name}>
+                      {rate.duration} — {rate.price}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <label>
                 Arrival
                 <input className="form-control" onChange={(event) => setArrival(event.target.value)} required type="date" value={arrival} />
@@ -64,16 +85,18 @@ function BookingForm({ selectedRoom, onClose }) {
               <label>
                 Guests
                 <select className="form-select" onChange={(event) => setGuests(event.target.value)} value={guests}>
-                  <option value="1">1 guest</option>
-                  <option value="2">2 guests</option>
-                  <option value="3">3 guests</option>
+                  {guestOptions.map((guestCount) => (
+                    <option key={guestCount} value={guestCount}>
+                      {guestCount} {guestCount === 1 ? 'guest' : 'guests'}
+                    </option>
+                  ))}
                 </select>
               </label>
               <button className="btn btn-primary booking-submit" type="submit">
                 Ask about a room <Icon name="arrow" />
               </button>
             </form>
-            <p className="booking-note">No payment needed. Just a note to our reservations team.</p>
+            <p className="booking-note">This is a demo form; no reservation is sent.</p>
           </>
         )}
       </section>
